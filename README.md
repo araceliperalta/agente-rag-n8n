@@ -144,7 +144,7 @@ Pasarle toda la agenda en el prompt funcionaría con 9 eventos, pero no con cien
 | Derivar (publicidad) | "Tengo un negocio de fiestas infantiles y quiero anunciarme…" | `derivar_humano`: fila en Derivaciones + correo al equipo. |
 | Mensaje inválido | "   " (solo espacios) | No llama al agente; responde pidiendo reescribir el mensaje. |
 
-Durante las pruebas apareció una falla real: la hoja *Derivaciones* no tenía encabezados y el nodo de Sheets marcó error. Gracias a `On Error → Continue`, el papá recibió su respuesta y el correo se mandó igual; se corrigieron los encabezados y la prueba se repitió con éxito.
+Durante las pruebas apareció una falla real: la hoja *Derivaciones* no tenía encabezados y el nodo de Sheets marcó error. Gracias a `On Error → Continue`, el papá recibió su respuesta y el correo se mandó igual; se corrigieron los encabezados y la prueba se repitió con éxito. Mejora pendiente detectada: el texto del correo dice "Quedó registrado en la hoja Derivaciones" aunque ese registro haya fallado; en una siguiente versión el correo debe indicar si la fila se guardó o no.
 
 ---
 
@@ -271,3 +271,8 @@ end; $$;
 | ![](capturas/05_ejecucion_26_derivar_queja.png) | **#26 · `derivar_humano` (queja)**: ejecución en la que la hoja Derivaciones aún no tenía encabezados; el error de Sheets no detuvo el flujo: se mandó el Gmail y el papá recibió respuesta. |
 | ![](capturas/06_ejecucion_28_derivar_publicidad.png) | **#28 · `derivar_humano` (publicidad)**: registro en Derivaciones + Gmail al equipo, ya con la hoja corregida. |
 | ![](capturas/07_ejecucion_29_mensaje_vacio.png) | **#29 · Mensaje inválido**: el If corta antes del agente (123 ms, 0 tokens) y pide reescribir el mensaje. |
+| ![](capturas/08_supabase_tabla_documents.png) | **Supabase**: tabla `documents` con los 17 registros (texto, metadata `tipo` y embedding de 1536 dimensiones). |
+| ![](capturas/09_gmail_aviso_publicidad.png) | **Gmail (#28)**: aviso al equipo con mensaje, motivo del agente y sesión. |
+| ![](capturas/10_gmail_aviso_queja.png) | **Gmail (#26)**: el aviso llegó aunque falló el registro en Sheets. |
+| ![](capturas/11_sheets_aportes.png) | **Hoja Aportes**: fila 7 creada por el agente (#25) con estado `nuevo`; las filas 2–6 son de la Preentrega 3 (curador). |
+| ![](capturas/12_sheets_derivaciones.png) | **Hoja Derivaciones**: fila 3 creada en la #28 con estado `pendiente`. |
