@@ -262,4 +262,12 @@ end; $$;
 
 ## 8. Capturas
 
-Ver carpeta [`capturas/`](capturas/): canvas completo del workflow y ejecuciones exitosas.
+| Captura | Qué muestra |
+|---|---|
+| ![](capturas/01_canvas_workflow.png) | **Canvas completo**: las 6 secciones (ingesta, entrada y validación, AI Agent, control, acciones, errores globales). |
+| ![](capturas/02_ejecucion_23_ingesta_supabase.png) | **#23 · Ingesta RAG**: 7 eventos + 10 FAQs → 17 documentos con embeddings en Supabase. |
+| ![](capturas/03_ejecucion_24_responder_clima.png) | **#24 · `responder`**: el agente usó `buscar_agenda_chikitok` y llamó 2 veces a `consultar_clima`; recomendó 2 eventos gratis al aire libre con pronóstico. |
+| ![](capturas/04_ejecucion_25_registrar_aporte.png) | **#25 · `registrar_aporte`**: pasó la validación de datos mínimos y se guardó en la hoja Aportes. |
+| ![](capturas/05_ejecucion_26_derivar_queja.png) | **#26 · `derivar_humano` (queja)**: ejecución en la que la hoja Derivaciones aún no tenía encabezados; el error de Sheets no detuvo el flujo: se mandó el Gmail y el papá recibió respuesta. |
+| ![](capturas/06_ejecucion_28_derivar_publicidad.png) | **#28 · `derivar_humano` (publicidad)**: registro en Derivaciones + Gmail al equipo, ya con la hoja corregida. |
+| ![](capturas/07_ejecucion_29_mensaje_vacio.png) | **#29 · Mensaje inválido**: el If corta antes del agente (123 ms, 0 tokens) y pide reescribir el mensaje. |
