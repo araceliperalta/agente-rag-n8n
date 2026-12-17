@@ -140,7 +140,7 @@ Pasarle toda la agenda en el prompt funcionaría con 9 eventos, pero no con cien
 |---|---|---|
 | Responder + clima | "¿Qué plan al aire libre y gratis hay este fin de semana para mi hija de 6 años? ¿Va a llover?" | `responder`: recomendó 2 eventos con fecha, hora, lugar y precio, y el pronóstico de cada día. |
 | Registrar aporte | "Les comparto un evento: Taller de piñatas navideñas en la Casa de Cultura de Tlalpan, sábado 20 de diciembre…" | `registrar_aporte`: nueva fila en Aportes con estado `nuevo`. |
-| Derivar (queja) | "Fuimos al Rally deportivo y nos cobraron más…" | `derivar_humano`: fila en Derivaciones + correo al equipo. |
+| Derivar (queja) | "Fuimos al Rally deportivo y nos cobraron más…" | `derivar_humano`: correo al equipo y respuesta al papá. La fila no se guardó porque la hoja aún no tenía encabezados (ver nota abajo). |
 | Derivar (publicidad) | "Tengo un negocio de fiestas infantiles y quiero anunciarme…" | `derivar_humano`: fila en Derivaciones + correo al equipo. |
 | Mensaje inválido | "   " (solo espacios) | No llama al agente; responde pidiendo reescribir el mensaje. |
 
